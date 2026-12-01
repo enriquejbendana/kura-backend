@@ -25,28 +25,9 @@ if (!SUPABASE_SERVICE_ROLE_KEY) {
 const supabase = (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) : null;
 
 // Configuración de cadenas, categorías y umbrales mínimos de seguridad (Circuit Breaker)
+// Nota: Punto Farma fue excluido de la corrida nocturna desde 01/12/2026 debido a bloqueo CAPTCHA
+// de Radware Bot Manager (validate.perfdrive.com). No intentamos evadir CAPTCHAs.
 const CHAINS_CONFIG = [
-  {
-    id: 'punto_farma',
-    name: 'Punto Farma',
-    type: 'category',
-    minThreshold: 4500, // Umbral del 80% del catalogo normal (~5.800 items). Si cae de 4.500 no toca la DB.
-    categories: [
-      'https://www.puntofarma.com.py/categoria/1/medicamentos',
-      'https://www.puntofarma.com.py/categoria/472/mundo-dermocosmetica',
-      'https://www.puntofarma.com.py/categoria/5/higiene',
-      'https://www.puntofarma.com.py/categoria/84/mama-y-bebe',
-      'https://www.puntofarma.com.py/categoria/22/cuidado-del-bebe',
-      'https://www.puntofarma.com.py/categoria/235/suplementos-y-vitaminas',
-      'https://www.puntofarma.com.py/categoria/271/primeros-auxilios',
-      'https://www.puntofarma.com.py/categoria/20/perfumes-y-fragancias',
-      'https://www.puntofarma.com.py/categoria/39/cosmeticos',
-      'https://www.puntofarma.com.py/categoria/219/hogar',
-      'https://www.puntofarma.com.py/categoria/226/nutricion-y-deporte',
-      'https://www.puntofarma.com.py/categoria/481/cuidado-del-adulto-mayor'
-    ],
-    scraper: scrapePuntoFarmaCategory
-  },
   {
     id: 'farmacenter',
     name: 'Farmacenter',
@@ -201,7 +182,7 @@ async function executeCategoryScraping(chainConfig) {
 async function runScraper() {
   const startTime = Date.now();
   console.log(`[${new Date().toISOString()}] ========================================================`);
-  console.log(`[${new Date().toISOString()}] INICIANDO PIPELINE DE SCRAPING NOCTURNO KURA PY (4 CADENAS)`);
+  console.log(`[${new Date().toISOString()}] INICIANDO PIPELINE DE SCRAPING NOCTURNO KURA PY (3 CADENAS)`);
   console.log(`[${new Date().toISOString()}] ========================================================`);
 
   const summary = [];

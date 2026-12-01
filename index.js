@@ -198,7 +198,7 @@ app.get('/api/search', async (req, res) => {
         });
 
         const scrapers = [
-          scrapePuntoFarma(query, sharedBrowser),
+          // Punto Farma excluido por bloqueo CAPTCHA de Radware (no intentamos evadir CAPTCHAs)
           scrapeFarmacenter(query, sharedBrowser),
           scrapeCatedral(query, sharedBrowser),
           scrapeFarmaoliva(query, sharedBrowser),
